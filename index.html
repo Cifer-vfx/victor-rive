@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victor Rive Interactive</title>
+  <style>
+    body { margin: 0; background: #111; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+    canvas { width: 100%; height: 100%; max-width: 800px; max-height: 800px; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script src="https://unpkg.com"></script>
+  <script>
+    const r = new rive.Rive({
+      src: "character.riv",
+      canvas: document.getElementById("canvas"),
+      autoplay: true,
+      stateMachines: "State Machine 1",
+      onLoad: () => { r.resizeDrawingSurfaceToCanvas(); },
+    });
+    window.addEventListener("resize", () => r.resizeDrawingSurfaceToCanvas());
+  </script>
+</body>
+</html>
